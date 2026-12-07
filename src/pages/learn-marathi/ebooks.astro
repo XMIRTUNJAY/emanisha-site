@@ -1,0 +1,178 @@
+---
+import AppCTA from '../../components/AppCTA.astro';
+import Base from '../../layouts/Base.astro';
+import { siteUrl } from '../../lib/site';
+
+const title = 'Free Marathi eBooks: MARATHI UNLOCKED — 4-Week Book Series';
+const description =
+	'Download the free MARATHI UNLOCKED workbooks — Week 1 through Week 4 plus the complete 100-page edition. Trilingual (English / Hindi / Marathi), print-ready A4, practice pages included. No signup.';
+
+// The shelf. Every book the channel produces lands here; `status: 'live'`
+// cards download, 'soon' cards show what's printing next.
+const books = [
+	{
+		slug: 'week-1',
+		title: 'Week 1 — Your First Week in Marathi',
+		blurb:
+			'Greetings, introductions, numbers, polite phrases and your first full sentences. 20 pages, lesson + practice each day.',
+		image: '/downloads/books/gateway_banner.jpg',
+		file: '/downloads/books/MARATHI_UNLOCKED_Week1_Your_First_Week.pdf',
+		imageAlt: 'Gateway of India illustration from the Week 1 cover',
+		status: 'live' as const,
+	},
+	{
+		slug: 'week-2',
+		title: 'Week 2 — Script & Pronunciation',
+		blurb:
+			'Devanagari from scratch: matras, barakhadi, conjuncts and reading without Roman help. 20 pages with a reading test.',
+		image: '/downloads/books/shivaji_banner.jpg',
+		file: '/downloads/books/MARATHI_UNLOCKED_Week2_Script_Pronunciation.pdf',
+		imageAlt: 'Illustration from the Week 2 cover',
+		status: 'live' as const,
+	},
+	{
+		slug: 'week-3',
+		title: 'Week 3 — Building Sentences + Conversations',
+		blurb:
+			'Questions, tenses, shopping, restaurant, transport and work talk — full sentences, not single words.',
+		image: '/downloads/books/marine_banner.jpg',
+		file: '/downloads/books/MARATHI_UNLOCKED_Week3_Sentences_Conversations.pdf',
+		imageAlt: 'Marine Drive illustration from the Week 3 cover',
+		status: 'soon' as const,
+	},
+	{
+		slug: 'week-4',
+		title: 'Week 4 — Practical Marathi + Culture + Final Test',
+		blurb:
+			'Real-life situations, culture notes and the final assessment that proves you can hold a conversation.',
+		image: '/downloads/books/ajanta_banner.jpg',
+		file: '/downloads/books/MARATHI_UNLOCKED_Week4_Practical_Culture.pdf',
+		imageAlt: 'Ajanta illustration from the Week 4 cover',
+		status: 'soon' as const,
+	},
+	{
+		slug: 'complete',
+		title: 'The Complete Edition — 100 Pages',
+		blurb:
+			'All four weeks in one book with the appendix: every vocab table, every practice page, one file.',
+		image: '/downloads/books/gateway_banner.jpg',
+		file: '/downloads/books/MARATHI_UNLOCKED_Learn_Marathi_100_Pages.pdf',
+		imageAlt: 'Cover art for the complete edition',
+		status: 'live' as const,
+	},
+];
+---
+
+<Base
+	title={title}
+	description={description}
+	crumbs={[
+		{ label: 'Learn Marathi', href: siteUrl('/') },
+		{ label: 'eBooks', href: siteUrl('/ebooks/') },
+	]}
+>
+	<div class="prose">
+		<p class="kicker">eBooks</p>
+		<h1>MARATHI UNLOCKED — the free workbook series</h1>
+		<p class="lede">
+			Four weekly workbooks that match the video lessons one-for-one. Trilingual
+			tables (English / Hindi / Marathi), one lesson page followed by one practice
+			page, print-ready A4. Free, no signup, no watermark.
+		</p>
+		<ul class="card-grid">
+			{
+				books.map((b) => (
+					<li>
+						{b.status === 'live' ? (
+							<a class="card" href={siteUrl(b.file)} download data-funnel="book_download">
+								<img src={siteUrl(b.image)} alt={b.imageAlt} loading="lazy" width="1200" height="630" />
+								<h3>{b.title}</h3>
+								<p>{b.blurb}</p>
+								<span class="card-cta">Download PDF →</span>
+							</a>
+						) : (
+							<div class="card card--soon">
+								<img src={siteUrl(b.image)} alt={b.imageAlt} loading="lazy" width="1200" height="630" />
+								<h3>{b.title}</h3>
+								<p>{b.blurb}</p>
+								<span class="card-cta card-cta--soon">Printing soon — new book every week</span>
+							</div>
+						)}
+					</li>
+				))
+			}
+		</ul>
+
+		<h2>How to use the workbooks</h2>
+		<ol>
+			<li>Watch the matching lesson video for the week (the comments on each video link the right book).</li>
+			<li>Print the lesson page, write on it, speak every sentence out loud — the practice page scores you.</li>
+			<li>Redo a day only if the practice page drops below 11/13. Then move on.</li>
+		</ol>
+
+		<h2>Printing</h2>
+		<p>
+			A4, 100% scale, colour optional — every page survives greyscale. Margins are
+			already printer-safe (36 pt), so no “fit to page” gymnastics.
+		</p>
+
+		<p>
+			Prefer reviewing on your phone with scheduled drills? That is what the app's
+			practice loop does.
+		</p>
+		<AppCTA variant="general" context="ebooks" />
+	</div>
+</Base>
+
+<style>
+	.card-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+		gap: 1rem;
+		list-style: none;
+		padding: 0;
+	}
+	.card {
+		display: block;
+		border: 1px solid rgb(var(--gray-light));
+		border-radius: var(--radius);
+		overflow: hidden;
+		text-decoration: none;
+		color: inherit;
+		background: var(--card);
+		transition: transform 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out);
+	}
+	.card:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 10px 30px rgb(45 27 21 / 0.12);
+	}
+	.card img {
+		width: 100%;
+		height: auto;
+		display: block;
+		aspect-ratio: 1200 / 630;
+		object-fit: cover;
+	}
+	.card h3 {
+		margin: 0.6rem 0.75rem 0.25rem;
+		font-size: 0.98rem;
+	}
+	.card p {
+		margin: 0 0.75rem 0.6rem;
+		font-size: 0.85rem;
+		color: rgb(var(--gray-dark));
+	}
+	.card-cta {
+		display: inline-block;
+		margin: 0 0.75rem 0.85rem;
+		font-size: 0.82rem;
+		font-weight: 700;
+		color: var(--accent);
+	}
+	.card--soon {
+		opacity: 0.82;
+	}
+	.card-cta--soon {
+		color: rgb(var(--gray));
+	}
+</style>
