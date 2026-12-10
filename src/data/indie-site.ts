@@ -164,6 +164,24 @@ export const projects: IndieProject[] = [
 			'An AI-native certification preparation platform where models work the offline night shift and students meet only validated, versioned content through deterministic APIs. Concept stage: engine and pipeline built, store awaiting its first syllabus.',
 		color: 'yellow',
 	},
+	{
+		slug: 'daily-common-cents',
+		short: 'Cents',
+		status: 'LIVE NOW',
+		prompt: 'Price my daily coffee habit over ten years.',
+		title: 'Every receipt, priced.',
+		name: 'Daily Common Cents — The Money Store',
+		category: 'Finance',
+		kind: 'data',
+		description:
+			'A Play-Store-style hub of 32 pocket calculators that turn everyday receipts into real numbers — leaks, debt, savings, paycheck and housing.',
+		detail:
+			'A calculator store built on one idea: small money decisions deserve real math. Browse apps like Daily Leak, Credit Card Payoff, Rent vs Buy and Retirement Number, run them with your own numbers, and save audits with export to PNG, CSV or TXT. Not financial advice — just common cents.',
+		color: 'yellow',
+		liveUrl: '/daily-common-cents/',
+		liveLabel: 'Open the Money Store',
+		image: '/og/og-daily-common-cents.png',
+	},
 ];
 
 export const posts = [

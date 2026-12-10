@@ -26,9 +26,10 @@ export default defineConfig({
 		}),
 		mdx(),
 		sitemap({
-			// /dhyaana/ is a built SPA served from public/, not an Astro page,
-			// so it has to be listed explicitly for crawlers to find it.
-			customPages: ['https://emanisha.in/dhyaana/'],
+			// /dhyaana/ and /daily-common-cents/ are built SPAs served from
+			// public/, not Astro pages, so they have to be listed explicitly
+			// for crawlers to find them.
+			customPages: ['https://emanisha.in/dhyaana/', 'https://emanisha.in/daily-common-cents/'],
 			serialize(item) {
 				return { ...item, lastmod: buildDate };
 			},

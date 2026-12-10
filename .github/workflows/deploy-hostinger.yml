@@ -77,6 +77,13 @@ jobs:
           npm run build
           cd ../..
 
+      - name: Build Daily Common Cents app
+        run: |
+          cd apps/daily-common-cents
+          npm ci
+          npm run build
+          cd ../..
+
       - name: Build site
         run: npm run build
 
